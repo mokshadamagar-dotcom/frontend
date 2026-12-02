@@ -275,58 +275,7 @@ async function generateIrrigationPDF(data = {}) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   MODULE 3: PEST DETECTION PDF
-   ============================================================ */
-async function generatePestPDF(data = {}) {
-  const jsPDF = await ensureJsPDF();
-  const doc   = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const pageW = doc.internal.pageSize.getWidth();
-
-  let y = addPDFHeader(doc, 'Pest Radar – Detection Report',
-    `Pest: ${data.pest || 'Not identified'} | Severity: ${data.severity || 'Moderate'}`);
-
-  y = addSectionHeading(doc, 'Detection Results', y);
-  y = addInfoRow(doc, 'Detected Pest',   data.pest       || 'Aphids (Aphis gossypii)',   y, pageW, false);
-  y = addInfoRow(doc, 'Affected Crop',   data.crop       || 'Cotton',                   y, pageW, true);
-  y = addInfoRow(doc, 'Severity',        data.severity   || 'Moderate (42% affected)',  y, pageW, false);
-  y = addInfoRow(doc, 'Confidence',      data.confidence || '87%',                       y, pageW, true);
-  y = addInfoRow(doc, 'Analysis Date',   new Date().toLocaleDateString('en-IN'),          y, pageW, false);
-  y += 4;
-
-  y = addSectionHeading(doc, 'Pest Description', y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(...PDF_COLORS.heading);
-  const desc = data.description || 'Aphids are small sap-sucking insects that cluster on new growth, stems, and undersides of leaves. They excrete honeydew which promotes sooty mold growth.';
-  const descLines = doc.splitTextToSize(desc, pageW - 28);
-  doc.text(descLines, 14, y);
-  y += descLines.length * 5 + 8;
-
-  y = addSectionHeading(doc, 'Recommended Control Measures', y);
-  const controls = data.controls || [
-    'Apply Imidacloprid 17.8% SL @ 0.5 ml/L water (systemic insecticide)',
-    'Spray Neem oil (5000 ppm) @ 3 ml/L water as organic alternative',
-    'Deploy yellow sticky traps @ 10 traps/hectare',
-    'Introduce natural predators: Ladybirds, Lacewings',
-    'Remove heavily infested plant parts and destroy',
-  ];
-  y = addRecommendationBox(doc, controls, y, 'success');
-
-  y = addSectionHeading(doc, 'Preventive Measures', y);
-  const preventive = data.preventive || [
-    'Inspect crops weekly for early pest detection',
-    'Avoid excessive nitrogen fertilization (promotes succulent growth)',
-    'Maintain field hygiene – remove crop debris after harvest',
-  ];
-  y = addRecommendationBox(doc, preventive, y, 'warning');
-
-  addPDFFooter(doc, 1, 1);
-  doc.save('KrishiMitra_PestRadar_Report.pdf');
-  return true;
-}
-
-/* ════════════════════════════════════════════════════════════
-   MODULE 4: CROP DISEASE PDF
+   MODULE 3: CROP DISEASE PDF
    ============================================================ */
 async function generateDiseasePDF(data = {}) {
   const jsPDF = await ensureJsPDF();
@@ -463,7 +412,6 @@ async function downloadKrishiMitraPDF(module, data = {}) {
     const generators = {
       fertilizer: generateFertilizerPDF,
       irrigation:  generateIrrigationPDF,
-      pest:        generatePestPDF,
       disease:     generateDiseasePDF,
       advisory:    generateAdvisoryPDF,
       soil:        generateSoilPDF,
@@ -516,7 +464,6 @@ window.KM_PDF = {
   downloadKrishiMitraPDF,
   generateFertilizerPDF,
   generateIrrigationPDF,
-  generatePestPDF,
   generateDiseasePDF,
   generateAdvisoryPDF,
   generateSoilPDF,

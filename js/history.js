@@ -1,7 +1,7 @@
 /* ============================================================
    KrishiMitra AI – history.js
    Full Analysis History Page – All Features Combined
-   Reads from localStorage (km_pest_history, km_history_log)
+   Reads from localStorage (km_history_log)
    and displays all records with filter, search, pagination.
    ============================================================ */
 
@@ -9,7 +9,6 @@
 
 /* ─── Constants ────────────────────────────────────── */
 const KM_HISTORY_KEY = 'km_history_log';   // unified history store
-const KM_PEST_KEY    = 'km_pest_history';  // pest-detection.js writes here
 const PAGE_SIZE      = 15;
 
 let allRecords   = [];
@@ -20,7 +19,6 @@ let currentFilter = 'all';
 /* ─── Feature Meta ──────────────────────────────────── */
 const FEATURE_META = {
   disease:    { label: 'Crop Disease',     icon: 'fa-microscope',        cls: 'disease',    color: '#c2410c' },
-  pest:       { label: 'Pest Detection',   icon: 'fa-bug',               cls: 'pest',       color: '#b45309' },
   fertilizer: { label: 'Fertilizer',       icon: 'fa-vial',              cls: 'fertilizer', color: '#047857' },
   irrigation: { label: 'Irrigation',       icon: 'fa-tint',              cls: 'irrigation', color: '#1d4ed8' },
   soil:       { label: 'Soil Report',      icon: 'fa-flask',             cls: 'soil',       color: '#7e22ce' },
@@ -36,13 +34,6 @@ const SEED_HISTORY = [
     result: 'Late Blight detected (Phytophthora infestans)',
     confidence: 91, status: 'completed',
     detail: 'High confidence disease detection. Recommended: Mancozeb 75% WP spray immediately.'
-  },
-  {
-    id: 'seed_2', type: 'pest',
-    date: '2026-07-29T14:23:00Z', crop: 'Cotton',
-    result: 'Pink Bollworm – High Severity',
-    confidence: 87, status: 'completed',
-    detail: 'Severe infestation level. Risk Score: 78. Immediate action: Apply chlorpyrifos spray.'
   },
   {
     id: 'seed_3', type: 'fertilizer',
@@ -189,32 +180,7 @@ function loadAllRecords() {
     }
   } catch(e) { /* ignore */ }
 
-  // 2. Pest-detection specific history (km_pest_history)
-  try {
-    const raw = localStorage.getItem(KM_PEST_KEY);
-    if (raw) {
-      const pestRecs = JSON.parse(raw);
-      if (Array.isArray(pestRecs)) {
-        pestRecs.forEach(p => {
-          // Avoid duplicates already in unified log
-          if (!records.find(r => r.id === p.id)) {
-            records.push({
-              id: p.id,
-              type: 'pest',
-              date: p.created_at,
-              crop: p.affected_crop || 'Unknown Crop',
-              result: `${p.pest_name || 'Pest Detected'} – ${p.severity || 'Unknown'} Severity`,
-              confidence: p.confidence || null,
-              status: 'completed',
-              detail: `Risk Score: ${p.risk_score || 'N/A'}. Analysis Mode: ${p.analysis_mode || 'demo'}.`
-            });
-          }
-        });
-      }
-    }
-  } catch(e) { /* ignore */ }
-
-  // 3. If nothing in localStorage, show seed data
+  // 2. If nothing in localStorage, show seed data
   if (records.length === 0) {
     records.push(...SEED_HISTORY);
   }
@@ -248,14 +214,6 @@ function deleteRecord(id) {
       localStorage.setItem(KM_HISTORY_KEY, JSON.stringify(recs));
     }
   } catch(e) {}
-  // Remove from pest log
-  try {
-    const raw = localStorage.getItem(KM_PEST_KEY);
-    if (raw) {
-      const recs = JSON.parse(raw).filter(r => r.id !== id);
-      localStorage.setItem(KM_PEST_KEY, JSON.stringify(recs));
-    }
-  } catch(e) {}
   // Also remove from seed data if it was seed and now re-seeded next time; just re-render
   allRecords = allRecords.filter(r => r.id !== id);
   applyFilterAndRender();
@@ -264,13 +222,12 @@ function deleteRecord(id) {
 
 /* ─── Stats ─────────────────────────────────────────── */
 function updateStats() {
-  const counts = { disease: 0, pest: 0, fertilizer: 0, irrigation: 0, soil: 0, advisory: 0, voice: 0 };
+  const counts = { disease: 0, fertilizer: 0, irrigation: 0, soil: 0, advisory: 0, voice: 0 };
   allRecords.forEach(r => { if (counts[r.type] !== undefined) counts[r.type]++; });
   const total = allRecords.length;
 
   setEl('stat-total',      total);
   setEl('stat-disease',    counts.disease);
-  setEl('stat-pest',       counts.pest);
   setEl('stat-fertilizer', counts.fertilizer);
   setEl('stat-irrigation', counts.irrigation);
   setEl('stat-advisory',   counts.advisory);

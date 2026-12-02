@@ -25,8 +25,8 @@
   let _apiAvailable    = null;   // null = unknown, true/false = checked
 
   /* ─── DOM refs (resolved after DOMContentLoaded) ─────────── */
-  let $input, $searchBtn, $clearBtn, $langSel, $cropSel, $topicSel;
-  let $content, $statusBar, $countNum, $apiStatus, $apiStatusText;
+  let $input, $searchBtn, $ytDirectBtn, $clearBtn, $langSel, $cropSel, $topicSel;
+  let $content, $statusBar, $countNum, $apiStatus, $apiStatusText, $statusYtLink;
 
   /* ─────────────────────────────────────────────────────────
      LANGUAGE DETECTION
@@ -48,12 +48,15 @@
      FALLBACK LINK GENERATOR
      Used when backend is offline or API key not configured
   ──────────────────────────────────────────────────────────── */
-  function buildFallbackUrl(query, crop, problem) {
+  function buildFallbackUrl(query, crop, problem, lang) {
     const parts = [];
     if (crop) parts.push(crop);
-    parts.push(query);
+    if (query) parts.push(query);
     if (problem) parts.push(problem);
-    parts.push('agriculture India farming');
+    if (!query && !crop && !problem) parts.push('indian agriculture farming guide');
+    else parts.push('agriculture farming');
+    if (lang === 'mr') parts.push('marathi');
+    else if (lang === 'hi') parts.push('hindi');
     const q = encodeURIComponent(parts.join(' ').replace(/\s+/g, ' ').trim());
     return `https://www.youtube.com/results?search_query=${q}`;
   }
@@ -185,7 +188,7 @@
      RENDER STATES
   ──────────────────────────────────────────────────────────── */
   function renderEmptyState() {
-    const fallback = buildFallbackUrl($currentQuery, $cropSel.value, $topicSel.value);
+    const fallback = buildFallbackUrl($currentQuery, $cropSel.value, $topicSel.value, $langSel.value);
     $content.innerHTML = `
       <div class="avd-state" role="status">
         <div class="avd-state__icon">🔍</div>
@@ -203,21 +206,96 @@
   }
 
   function renderFallbackState(fallbackUrl, message) {
+    const baseQuery = ($currentQuery || $cropSel.value || $topicSel.value || 'Indian Agriculture Farming').trim();
+    const crop = $cropSel.value;
+    const lang = $langSel.value;
+    const langTag = lang === 'mr' ? 'Marathi' : lang === 'hi' ? 'Hindi' : 'English / India';
+
+    const shortcutDefs = [
+      {
+        icon: 'fa-book-open',
+        title: 'Complete Step-by-Step Guide',
+        desc: `Full A-to-Z cultivation & practical tips for "${baseQuery}".`,
+        suffix: 'complete farming guide step by step'
+      },
+      {
+        icon: 'fa-language',
+        title: `${langTag} Farming Videos`,
+        desc: `Watch local farmer explanations and tutorials in ${langTag}.`,
+        suffix: lang === 'mr' ? 'sheti mahiti marathi' : lang === 'hi' ? 'kheti jankari hindi' : 'indian farmer guide'
+      },
+      {
+        icon: 'fa-tractor',
+        title: 'Live Field Demo & Techniques',
+        desc: `See real field demonstrations and modern equipment usage.`,
+        suffix: 'live field demo modern farming technique'
+      },
+      {
+        icon: 'fa-vial',
+        title: 'Fertilizer & Soil Nutrition',
+        desc: `Best nutrient schedule, organic manure & soil care tips.`,
+        suffix: 'fertilizer management soil care'
+      },
+      {
+        icon: 'fa-university',
+        title: 'ICAR / KVK Expert Advice',
+        desc: `Scientific recommendations from agricultural universities & KVKs.`,
+        suffix: 'ICAR KVK agriculture scientist advice'
+      },
+      {
+        icon: 'fa-rupee-sign',
+        title: 'Cost, Yield & Profit Tips',
+        desc: `Learn how to reduce input costs and maximize crop yield.`,
+        suffix: 'yield profit cost analysis india'
+      }
+    ];
+
+    const shortcutCards = shortcutDefs.map(sc => {
+      const url = buildFallbackUrl(`${baseQuery} ${sc.suffix}`, crop, '', lang);
+      return `
+        <article class="avd-yt-shortcut-card">
+          <div>
+            <div class="avd-yt-shortcut-card__head">
+              <div class="avd-yt-shortcut-card__badge" aria-hidden="true">
+                <i class="fas ${sc.icon}"></i>
+              </div>
+              <h3 class="avd-yt-shortcut-card__title">${escapeHtml(sc.title)}</h3>
+            </div>
+            <p class="avd-yt-shortcut-card__desc" style="margin-top:8px;">${escapeHtml(sc.desc)}</p>
+          </div>
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="avd-yt-shortcut-card__link">
+            <i class="fab fa-youtube" aria-hidden="true"></i>
+            Watch on YouTube
+          </a>
+        </article>`;
+    }).join('');
+
     $content.innerHTML = `
-      <div class="avd-state" role="status">
-        <div class="avd-state__icon">📺</div>
-        <h2 class="avd-state__title">Search on YouTube</h2>
-        <p class="avd-state__msg">${escapeHtml(message || 'Click below to search for agricultural videos on YouTube directly.')}</p>
-        <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer"
-           class="avd-state__fallback-btn" id="avd-fallback-yt-btn">
-          <i class="fab fa-youtube" aria-hidden="true"></i>
-          Open YouTube Search
-        </a>
+      <div class="avd-yt-panel" role="status">
+        <div class="avd-yt-banner">
+          <div class="avd-yt-banner__info">
+            <div class="avd-yt-banner__icon" aria-hidden="true">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <div>
+              <h2 class="avd-yt-banner__title">Ready on YouTube: "${escapeHtml(baseQuery)}"</h2>
+              <p class="avd-yt-banner__sub">${escapeHtml(message || 'Jump directly to YouTube for live farming videos, or pick a focused category below.')}</p>
+            </div>
+          </div>
+          <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer"
+             class="avd-state__fallback-btn" id="avd-fallback-yt-btn">
+            <i class="fab fa-youtube" aria-hidden="true"></i>
+            Open on YouTube Now
+          </a>
+        </div>
+        <div class="avd-yt-cards-grid" aria-label="Direct YouTube agriculture topic shortcuts">
+          ${shortcutCards}
+        </div>
       </div>`;
   }
 
   function renderErrorState(message) {
-    const fallback = buildFallbackUrl($currentQuery, $cropSel.value, $topicSel.value);
+    const fallback = buildFallbackUrl($currentQuery, $cropSel.value, $topicSel.value, $langSel.value);
     $content.innerHTML = `
       <div class="avd-state" role="alert">
         <div class="avd-state__icon">⚠️</div>
@@ -234,16 +312,19 @@
   /* ─────────────────────────────────────────────────────────
      STATUS BAR UPDATES
   ──────────────────────────────────────────────────────────── */
-  function showStatusBar(count, apiAvailable) {
+  function showStatusBar(count, apiAvailable, ytUrl) {
     $statusBar.style.display = 'flex';
     $countNum.textContent = count;
+    if ($statusYtLink && ytUrl) {
+      $statusYtLink.href = ytUrl;
+    }
 
     if (apiAvailable) {
       $apiStatus.className = 'avd-api-status avd-api-status--live';
       $apiStatusText.textContent = 'Live YouTube Search';
     } else {
       $apiStatus.className = 'avd-api-status avd-api-status--fallback';
-      $apiStatusText.textContent = 'Fallback Mode';
+      $apiStatusText.textContent = 'Direct YouTube Mode';
     }
   }
 
@@ -320,27 +401,27 @@
       const data = await resp.json();
       _apiAvailable = data.api_available;
 
+      const directYtUrl = buildFallbackUrl(rawQuery, crop, problem, lang);
+
       if (data.api_available && data.videos && data.videos.length > 0) {
         // ✅ Full results from YouTube API
         renderVideoGrid(data.videos);
-        showStatusBar(data.total, true);
+        showStatusBar(data.total, true, directYtUrl);
         if (typeof window.showToast === 'function') {
           window.showToast(`Found ${data.total} relevant videos`, 'success');
         }
       } else if (!data.api_available && data.fallback_url) {
-        // ⚠️ API unavailable — show fallback link
-        renderFallbackState(data.fallback_url, data.message);
-        showStatusBar(0, false);
-        if (typeof window.showToast === 'function') {
-          window.showToast(data.message || 'Using YouTube search fallback.', 'info');
-        }
+        // Direct YouTube Mode — show instant YouTube cards
+        renderFallbackState(data.fallback_url, 'Click "Open on YouTube Now" or choose a category card below to watch immediately.');
+        showStatusBar(6, false, data.fallback_url);
       } else if (data.videos && data.videos.length === 0) {
         // 🔍 No results but API worked
         renderEmptyState();
-        showStatusBar(0, data.api_available);
+        showStatusBar(0, data.api_available, directYtUrl);
       } else {
-        renderFallbackState(data.fallback_url || buildFallbackUrl(rawQuery, crop, problem), data.message);
-        showStatusBar(0, false);
+        const fbUrl = data.fallback_url || directYtUrl;
+        renderFallbackState(fbUrl, data.message);
+        showStatusBar(6, false, fbUrl);
       }
 
     } catch (err) {
@@ -348,12 +429,13 @@
 
       console.warn('[AgriVideoGuide] Backend unavailable:', err.message);
 
-      // Full client-side fallback
-      const fallback = buildFallbackUrl(rawQuery, crop, problem);
-      renderFallbackState(fallback,
-        'KrishiMitra backend is offline. Click below to search for agricultural videos on YouTube directly.'
+      // Full client-side direct YouTube experience
+      const fallback = buildFallbackUrl(rawQuery, crop, problem, lang);
+      renderFallbackState(
+        fallback,
+        'Instant YouTube Search is ready! Click below to watch agriculture videos directly on YouTube.'
       );
-      showStatusBar(0, false);
+      showStatusBar(6, false, fallback);
 
     } finally {
       // Restore button state
@@ -377,6 +459,7 @@
     // Resolve DOM references
     $input          = document.getElementById('avd-search-input');
     $searchBtn      = document.getElementById('avd-search-btn');
+    $ytDirectBtn    = document.getElementById('avd-yt-direct-btn');
     $clearBtn       = document.getElementById('avd-clear-btn');
     $langSel        = document.getElementById('avd-lang-select');
     $cropSel        = document.getElementById('avd-crop-select');
@@ -386,12 +469,23 @@
     $countNum       = document.getElementById('avd-count-num');
     $apiStatus      = document.getElementById('avd-api-status');
     $apiStatusText  = document.getElementById('avd-api-status-text');
+    $statusYtLink   = document.getElementById('avd-status-yt-link');
 
     if (!$input || !$content) return; // Not on this page
+
+    const initialWelcomeHtml = $content.innerHTML;
 
     // ── Search button click ──
     $searchBtn.addEventListener('click', () => {
       performSearch($input.value);
+    });
+
+    // ── Direct YouTube button click (1-click instant jump to YouTube) ──
+    $ytDirectBtn?.addEventListener('click', () => {
+      const q = $input.value.trim();
+      const lang = detectLanguage(q) !== 'en' ? detectLanguage(q) : $langSel.value;
+      const ytUrl = buildFallbackUrl(q, $cropSel.value, $topicSel.value, lang);
+      window.open(ytUrl, '_blank', 'noopener,noreferrer');
     });
 
     // ── Enter key in search box ──
@@ -419,7 +513,8 @@
       $input.focus();
       hideStatusBar();
       // Restore welcome state
-      $content.innerHTML = document.getElementById('avd-welcome-state')?.outerHTML || '';
+      $content.innerHTML = initialWelcomeHtml;
+      document.querySelectorAll('.avd-topic-pill').forEach(p => p.classList.remove('active'));
       // Re-attach welcome chip listeners
       initExampleChips();
     });
@@ -449,6 +544,14 @@
 
     // ── Example chips in welcome state ──
     initExampleChips();
+
+    // ── Optional ?q= query parameter auto-search ──
+    const urlQuery = new URLSearchParams(window.location.search).get('q');
+    if (urlQuery && urlQuery.trim()) {
+      $input.value = urlQuery.trim();
+      $clearBtn.classList.add('visible');
+      performSearch(urlQuery.trim());
+    }
   }
 
   function initExampleChips() {

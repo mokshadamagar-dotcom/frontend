@@ -9,16 +9,15 @@
    CONFIGURATION
 ════════════════════════════════════════════════════════════ */
 const KM = {
-  TOKEN_KEY:  'km_auth_token',
-  USER_KEY:   'km_user_data',
-  LANG_KEY:   'km_language',
-  LOGIN_URL:  'login.html',
+  TOKEN_KEY: 'km_auth_token',
+  USER_KEY: 'km_user_data',
+  LANG_KEY: 'km_language',
+  LOGIN_URL: 'login.html',
 
   // Page title & icon map (keyed by filename)
   PAGE_META: {
     'dashboard.html':         { title: 'Farmer Dashboard',          icon: 'fa-th-large',       section: 'main' },
     'crop-disease.html':      { title: 'Crop Disease Detection',     icon: 'fa-microscope',     section: 'ai-agri' },
-    'pest-detection.html':    { title: 'Pest Radar',                 icon: 'fa-bug',            section: 'ai-agri' },
     'fertilizer.html':        { title: 'Fertilizer Recommendation',  icon: 'fa-vial',           section: 'ai-agri' },
     'irrigation.html':        { title: 'Irrigation Advisory',        icon: 'fa-tint',           section: 'ai-agri' },
     'crop-advisory.html':     { title: 'Crop Advisory',              icon: 'fa-leaf',           section: 'ai-agri' },
@@ -26,6 +25,7 @@ const KM = {
     'soil-analysis.html':     { title: 'Soil Health Analysis',       icon: 'fa-flask',          section: 'ai-tools' },
     'chatbot.html':           { title: 'AI Agriculture Chatbot',     icon: 'fa-comments',       section: 'ai-tools' },
     'voice-assistant.html':   { title: 'Voice Assistant',            icon: 'fa-microphone',     section: 'ai-tools' },
+    'agri-video-guide.html':  { title: 'Agri Video Guide (YouTube)', icon: 'fa-youtube',        iconPrefix: 'fab', section: 'ai-tools' },
     'weather.html':           { title: 'Weather Advisory',           icon: 'fa-cloud-sun-rain', section: 'insights' },
     'market-price.html':      { title: 'Market Price Dashboard',     icon: 'fa-chart-line',     section: 'insights' },
     'government-schemes.html':{ title: 'Government Schemes',         icon: 'fa-landmark',       section: 'insights' },
@@ -37,11 +37,11 @@ const KM = {
 
   // Pages that require auth (redirect to login if not signed in)
   PROTECTED: [
-    'dashboard.html','crop-disease.html','pest-detection.html','fertilizer.html',
-    'irrigation.html','crop-advisory.html','pdf-analysis.html','soil-analysis.html',
-    'chatbot.html','voice-assistant.html','weather.html','market-price.html',
-    'government-schemes.html','crop-calendar.html','history.html',
-    'notifications.html','profile.html',
+    'dashboard.html', 'crop-disease.html', 'fertilizer.html',
+    'irrigation.html', 'crop-advisory.html', 'pdf-analysis.html', 'soil-analysis.html',
+    'chatbot.html', 'voice-assistant.html', 'weather.html', 'market-price.html',
+    'government-schemes.html', 'crop-calendar.html', 'history.html',
+    'notifications.html', 'profile.html',
   ],
 };
 
@@ -150,13 +150,13 @@ function activateSidebarItem() {
    PART E — DYNAMIC PAGE TITLE
 ════════════════════════════════════════════════════════════ */
 function setNavbarTitle() {
-  const meta   = pageMeta();
+  const meta = pageMeta();
   const titleEl = document.getElementById('topbar-page-name');
-  const iconEl  = document.getElementById('topbar-page-icon');
-  const bcEl    = document.getElementById('topbar-breadcrumb-page');
+  const iconEl = document.getElementById('topbar-page-icon');
+  const bcEl = document.getElementById('topbar-breadcrumb-page');
 
   if (titleEl) titleEl.textContent = meta.title;
-  if (iconEl)  iconEl.className   = `fas ${meta.icon}`;
+  if (iconEl)  iconEl.className   = `${meta.iconPrefix || 'fas'} ${meta.icon}`;
   if (bcEl)    bcEl.textContent   = meta.title;
 
   // Also update the browser tab title
@@ -169,22 +169,22 @@ function setNavbarTitle() {
    PART C — MOBILE SIDEBAR
 ════════════════════════════════════════════════════════════ */
 function initSidebarToggle() {
-  const sidebar  = document.getElementById('main-sidebar');
-  const overlay  = document.getElementById('sidebar-overlay');
-  const toggles  = document.querySelectorAll('[data-sidebar-toggle]');
+  const sidebar = document.getElementById('main-sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const toggles = document.querySelectorAll('[data-sidebar-toggle]');
 
   if (!sidebar) return;
 
-  const open  = () => {
+  const open = () => {
     sidebar.classList.add('mobile-open');
-    if (overlay) { overlay.classList.add('visible'); overlay.setAttribute('aria-hidden','false'); }
+    if (overlay) { overlay.classList.add('visible'); overlay.setAttribute('aria-hidden', 'false'); }
     document.body.style.overflow = 'hidden';
     sidebar.querySelector('a, button')?.focus();
   };
 
   const close = () => {
     sidebar.classList.remove('mobile-open');
-    if (overlay) { overlay.classList.remove('visible'); overlay.setAttribute('aria-hidden','true'); }
+    if (overlay) { overlay.classList.remove('visible'); overlay.setAttribute('aria-hidden', 'true'); }
     document.body.style.overflow = '';
   };
 
@@ -236,11 +236,11 @@ function populateUserUI() {
     .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
   const displayName = cap(user.name) || 'Demo Farmer';
-  const initials    = displayName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
-  const email       = user.email || 'farmer@example.com';
-  const roleMap     = {
-    farmer:'🌾 Farmer', agriculture_officer:'🏛️ Agri Officer',
-    student:'🎓 Student', researcher:'🔬 Researcher', other:'👤 User',
+  const initials = displayName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+  const email = user.email || 'farmer@example.com';
+  const roleMap = {
+    farmer: '🌾 Farmer', agriculture_officer: '🏛️ Agri Officer',
+    student: '🎓 Student', researcher: '🔬 Researcher', other: '👤 User',
   };
   const role = roleMap[user.role] || '🌾 Farmer';
 
@@ -287,7 +287,7 @@ function initLanguageSelector() {
   sel.value = localStorage.getItem(KM.LANG_KEY) || 'en';
   sel.addEventListener('change', function () {
     localStorage.setItem(KM.LANG_KEY, this.value);
-    const names = { en:'English', hi:'हिंदी', mr:'मराठी' };
+    const names = { en: 'English', hi: 'हिंदी', mr: 'मराठी' };
     showToast(`Language changed to ${names[this.value] || this.value}`, 'success');
   });
 }
@@ -299,17 +299,17 @@ function showToast(message, type = 'success', title = '', duration = 3800) {
   let container = document.getElementById('km-toast-container');
   if (!container) {
     container = document.createElement('div');
-    container.id        = 'km-toast-container';
+    container.id = 'km-toast-container';
     container.className = 'km-toast-container';
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', 'Notifications');
     document.body.appendChild(container);
   }
 
-  const icons  = { success:'fa-check-circle', error:'fa-times-circle', warning:'fa-exclamation-triangle', info:'fa-info-circle' };
-  const colors = { success:'#16a34a', error:'#dc2626', warning:'#d97706', info:'#2563eb' };
-  const icon   = icons[type]  || icons.info;
-  const color  = colors[type] || colors.info;
+  const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+  const colors = { success: '#16a34a', error: '#dc2626', warning: '#d97706', info: '#2563eb' };
+  const icon = icons[type] || icons.info;
+  const color = colors[type] || colors.info;
 
   const toast = document.createElement('div');
   toast.className = `km-toast km-toast--${type}`;
@@ -357,7 +357,7 @@ function showLoading(message = 'Processing…') {
   let overlay = document.getElementById('km-loading-overlay');
   if (!overlay) {
     overlay = document.createElement('div');
-    overlay.id        = 'km-loading-overlay';
+    overlay.id = 'km-loading-overlay';
     overlay.className = 'km-loading-overlay';
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-live', 'polite');
@@ -392,10 +392,10 @@ window.hideLoading = hideLoading;
    PART O — GLOBAL ERROR STATE
 ════════════════════════════════════════════════════════════ */
 function createErrorState(containerId, {
-  title   = 'Something went wrong',
+  title = 'Something went wrong',
   message = 'Please try again later.',
   onRetry = null,
-  icon    = 'fa-exclamation-triangle',
+  icon = 'fa-exclamation-triangle',
 } = {}) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -422,7 +422,7 @@ window.createErrorState = createErrorState;
 function injectComponentStyles() {
   if (document.getElementById('km-component-styles')) return;
   const style = document.createElement('style');
-  style.id    = 'km-component-styles';
+  style.id = 'km-component-styles';
   style.textContent = `
     /* ── Toast Container ── */
     .km-toast-container {
@@ -903,16 +903,16 @@ async function initKrishiMitraComponents() {
   // 3. Determine component base path
   //    Pages inside /pages/ use ../components/
   //    Root (index.html) uses components/
-  const depth      = window.location.pathname.split('/').filter(Boolean);
-  const isInPages  = depth.some(d => d === 'pages');
-  const compBase   = isInPages ? '../components/' : 'components/';
+  const depth = window.location.pathname.split('/').filter(Boolean);
+  const isInPages = depth.some(d => d === 'pages');
+  const compBase = isInPages ? '../components/' : 'components/';
 
   // 4. Load components (in parallel for speed)
   await Promise.all([
-    loadComponent('sidebar-container',  compBase + 'sidebar.html'),
-    loadComponent('navbar-container',   compBase + 'navbar.html'),
-    loadComponent('chatbot-container',  compBase + 'chatbot-widget.html'),
-    loadComponent('footer-container',   compBase + 'footer.html'),
+    loadComponent('sidebar-container', compBase + 'sidebar.html'),
+    loadComponent('navbar-container', compBase + 'navbar.html'),
+    loadComponent('chatbot-container', compBase + 'chatbot-widget.html'),
+    loadComponent('footer-container', compBase + 'footer.html'),
   ]);
 
   // 5. After components are injected into DOM, initialize their JS
@@ -952,12 +952,12 @@ document.addEventListener('DOMContentLoaded', initKrishiMitraComponents);
 /* ════════════════════════════════════════════════════════════
    EXPOSE UTILITIES TO PAGE-SPECIFIC SCRIPTS
 ════════════════════════════════════════════════════════════ */
-window.KM        = KM;
-window.getUser   = getUser;
-window.getToken  = getToken;
+window.KM = KM;
+window.getUser = getUser;
+window.getToken = getToken;
 window.showToast = showToast;
-window.showLoading  = showLoading;
-window.hideLoading  = hideLoading;
+window.showLoading = showLoading;
+window.hideLoading = hideLoading;
 window.createErrorState = createErrorState;
 
 

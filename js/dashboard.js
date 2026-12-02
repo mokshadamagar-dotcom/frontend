@@ -780,7 +780,7 @@ function initStatCardModals() {
       const titles = ['Active Crops', 'Total AI Analyses', 'Saved Insights', 'New Alerts'];
       const details = [
         '<div style="padding:10px 0;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #334155;padding-bottom:8px;"><span>Cotton</span> <span style="color:#22c55e;">Healthy</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #334155;padding-bottom:8px;"><span>Tomato</span> <span style="color:#f59e0b;">Needs Attention</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #334155;padding-bottom:8px;"><span>Wheat</span> <span style="color:#22c55e;">Healthy</span></div><div style="display:flex;justify-content:space-between;"><span>Onion</span> <span style="color:#3b82f6;">Monitor</span></div></div>',
-        '<div style="padding:10px 0;">You have performed 12 AI analyses this season.<br><br>• Disease Detection: 5<br>• Pest Radar: 3<br>• Fertilizer: 2<br>• Soil Analysis: 2</div>',
+        '<div style="padding:10px 0;">You have performed 12 AI analyses this season.<br><br>• Disease Detection: 5<br>• Fertilizer: 4<br>• Soil Analysis: 3</div>',
         '<div style="padding:10px 0;">You have 8 saved insights.<br><br>• 3 Saved Government Schemes<br>• 2 Saved Fertilizer Reports<br>• 3 Saved Disease Reports<br><br><a href="history.html" style="color:#22c55e;text-decoration:none;">View all in History →</a></div>',
       ];
 

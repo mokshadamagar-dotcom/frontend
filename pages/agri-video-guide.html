@@ -193,6 +193,26 @@
     }
     .avd-search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,107,60,0.4); }
     .avd-search-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .avd-yt-direct-btn {
+      padding: 13px 20px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(220,38,38,0.28);
+    }
+    .avd-yt-direct-btn:hover { background: #b91c1c; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(220,38,38,0.38); color: #fff; }
 
     /* ─── Filters ──────────────────────────────────────────────── */
     .avd-filters {
@@ -505,6 +525,144 @@
     }
     .avd-state__fallback-btn:hover { background: #b91c1c; color: #fff; }
 
+    /* ─── Direct YouTube Instant Results Panel ──────────────────── */
+    .avd-yt-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .avd-yt-banner {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      border: 1.5px solid #fecaca;
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .avd-yt-banner__info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .avd-yt-banner__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fee2e2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .avd-yt-banner__title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f2d1a;
+      margin: 0 0 4px;
+    }
+    .avd-yt-banner__sub {
+      font-size: 0.82rem;
+      color: var(--avd-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .avd-yt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .avd-yt-shortcut-card {
+      background: #fff;
+      border: 1px solid var(--avd-border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .avd-yt-shortcut-card:hover {
+      transform: translateY(-2px);
+      border-color: #fca5a5;
+      box-shadow: 0 8px 22px rgba(220,38,38,0.08);
+    }
+    .avd-yt-shortcut-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avd-yt-shortcut-card__badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .avd-yt-shortcut-card__title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f2d1a;
+      margin: 0;
+    }
+    .avd-yt-shortcut-card__desc {
+      font-size: 0.78rem;
+      color: var(--avd-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .avd-yt-shortcut-card__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      background: #dc2626;
+      color: #fff;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .avd-yt-shortcut-card__link:hover { background: #b91c1c; color: #fff; }
+    .avd-status-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .avd-status-yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .avd-status-yt-link:hover { background: #fee2e2; color: #b91c1c; }
+
     /* ─── Results section header ────────────────────────────────── */
     .avd-section-head {
       display: flex;
@@ -579,8 +737,8 @@
     @media (max-width: 768px) {
       .avd-header { padding: 20px 18px; }
       .avd-header__title { font-size: 1.25rem; }
-      .avd-search-bar { flex-direction: column; }
-      .avd-search-btn { width: 100%; justify-content: center; }
+      .avd-search-bar { flex-direction: column; align-items: stretch; }
+      .avd-search-btn, .avd-yt-direct-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -609,7 +767,7 @@
               Agri <span>Video Guide</span>
             </h1>
             <p class="avd-header__subtitle">
-              AI-powered agricultural video search. Describe your farming problem and discover expert videos to help you protect your crops.
+              Search any agriculture information — crops, soil, fertilizers, irrigation, dairy, machinery, or schemes — and jump directly to curated YouTube videos in Marathi, Hindi, or English.
             </p>
           </div>
           <div class="avd-header__yt-icon" aria-hidden="true">
@@ -632,16 +790,20 @@
                 type="text"
                 id="avd-search-input"
                 class="avd-search-input"
-                placeholder="E.g. 'Cotton bollworm management' or 'टोमॅटोच्या पानांवर डाग'"
+                placeholder="Ask anything about agriculture... e.g. 'Cotton farming', 'सोयाबीन खत व्यवस्थापन', 'PM Kisan'"
                 maxlength="300"
                 autocomplete="off"
                 aria-label="Search agricultural videos"
               />
               <i class="fas fa-times avd-search-clear" id="avd-clear-btn" aria-hidden="true" title="Clear search"></i>
             </div>
-            <button class="avd-search-btn" id="avd-search-btn" aria-label="Search videos">
+            <button type="button" class="avd-search-btn" id="avd-search-btn" aria-label="Search videos">
               <i class="fas fa-play-circle"></i>
               Find Videos
+            </button>
+            <button type="button" class="avd-yt-direct-btn" id="avd-yt-direct-btn" aria-label="Go directly to YouTube search">
+              <i class="fab fa-youtube"></i>
+              Open YouTube
             </button>
           </div>
 
@@ -674,14 +836,17 @@
             <div class="avd-filter-group">
               <span class="avd-filter-label"><i class="fas fa-tag"></i> Topic:</span>
               <select class="avd-select" id="avd-topic-select" aria-label="Select topic">
-                <option value="">All Topics</option>
-                <option value="pest management">Pest Management</option>
-                <option value="disease control">Disease Control</option>
-                <option value="fertilizer application">Fertilizer</option>
-                <option value="irrigation">Irrigation</option>
+                <option value="">All Agriculture Topics</option>
+                <option value="crop cultivation guide">Crop Cultivation &amp; Sowing</option>
+                <option value="disease control">Disease Management</option>
+                <option value="fertilizer management">Fertilizer &amp; Nutrition</option>
+                <option value="drip irrigation water management">Irrigation &amp; Water</option>
                 <option value="organic farming">Organic Farming</option>
-                <option value="soil health">Soil Health</option>
-                <option value="harvesting">Harvesting</option>
+                <option value="soil health testing">Soil Health &amp; Testing</option>
+                <option value="farm machinery tractor">Farm Machinery &amp; Tools</option>
+                <option value="government agriculture schemes subsidy">Govt Schemes &amp; Subsidy</option>
+                <option value="dairy animal husbandry farming">Dairy &amp; Allied Farming</option>
+                <option value="harvesting storage market">Harvesting &amp; Market</option>
               </select>
             </div>
           </div>
@@ -689,26 +854,29 @@
           <!-- Quick Topic Pills -->
           <div class="avd-topics">
             <span class="avd-topic-label">Quick search:</span>
-            <button class="avd-topic-pill" data-query="pest management cotton" aria-label="Cotton pest management">
-              <i class="fas fa-bug"></i> Cotton Pest
+            <button type="button" class="avd-topic-pill" data-query="modern agriculture farming techniques india" aria-label="Modern farming techniques">
+              <i class="fas fa-tractor"></i> Modern Farming
             </button>
-            <button class="avd-topic-pill" data-query="tomato leaf disease prevention" aria-label="Tomato disease">
-              <i class="fas fa-leaf"></i> Tomato Disease
+            <button type="button" class="avd-topic-pill" data-query="tomato leaf disease prevention" aria-label="Tomato disease">
+              <i class="fas fa-leaf"></i> Crop Disease
             </button>
-            <button class="avd-topic-pill" data-query="soybean yellow leaves treatment" aria-label="Soybean problem">
-              <i class="fas fa-seedling"></i> Soybean
+            <button type="button" class="avd-topic-pill" data-query="soybean crop farming fertilizer schedule" aria-label="Soybean farming">
+              <i class="fas fa-seedling"></i> Soybean Guide
             </button>
-            <button class="avd-topic-pill" data-query="organic pest control farming india" aria-label="Organic farming">
-              <i class="fas fa-recycle"></i> Organic IPM
+            <button type="button" class="avd-topic-pill" data-query="organic farming composting natural fertilizer" aria-label="Organic farming">
+              <i class="fas fa-recycle"></i> Organic Farming
             </button>
-            <button class="avd-topic-pill" data-query="fertilizer application crop india" aria-label="Fertilizer guide">
+            <button type="button" class="avd-topic-pill" data-query="fertilizer application NPK dosage crop india" aria-label="Fertilizer guide">
               <i class="fas fa-vial"></i> Fertilizer Guide
             </button>
-            <button class="avd-topic-pill" data-query="drip irrigation vegetable farming" aria-label="Irrigation">
-              <i class="fas fa-tint"></i> Irrigation
+            <button type="button" class="avd-topic-pill" data-query="drip irrigation installation cost subsidy" aria-label="Irrigation">
+              <i class="fas fa-tint"></i> Drip Irrigation
             </button>
-            <button class="avd-topic-pill" data-query="कापूस बोंड अळी नियंत्रण" aria-label="Bollworm in Marathi">
-              <i class="fas fa-language"></i> बोंड अळी
+            <button type="button" class="avd-topic-pill" data-query="PM Kisan agriculture subsidy scheme" aria-label="Government schemes">
+              <i class="fas fa-landmark"></i> Govt Schemes
+            </button>
+            <button type="button" class="avd-topic-pill" data-query="मराठी शेती मार्गदर्शन आधुनिक शेती" aria-label="Marathi farming guide">
+              <i class="fas fa-language"></i> मराठी शेती माहिती
             </button>
           </div>
         </section>
@@ -720,9 +888,14 @@
             <div class="avd-result-count" id="avd-result-count">
               Showing <strong id="avd-count-num">0</strong> videos
             </div>
-            <div class="avd-api-status avd-api-status--live" id="avd-api-status">
-              <span class="avd-api-status__dot"></span>
-              <span id="avd-api-status-text">Live Search</span>
+            <div class="avd-status-actions">
+              <a href="https://www.youtube.com/results?search_query=indian+agriculture+farming" target="_blank" rel="noopener noreferrer" class="avd-status-yt-link" id="avd-status-yt-link">
+                <i class="fab fa-youtube"></i> View all on YouTube
+              </a>
+              <div class="avd-api-status avd-api-status--live" id="avd-api-status">
+                <span class="avd-api-status__dot"></span>
+                <span id="avd-api-status-text">Live Search</span>
+              </div>
             </div>
           </div>
 
@@ -731,17 +904,17 @@
             <!-- Initial Welcome State -->
             <div class="avd-welcome" id="avd-welcome-state" aria-label="Welcome to Agri Video Guide">
               <div class="avd-welcome__icon">🎥</div>
-              <h2 class="avd-welcome__title">Find Agricultural Videos Instantly</h2>
+              <h2 class="avd-welcome__title">Find Any Agriculture Information on YouTube</h2>
               <p class="avd-welcome__desc">
-                Type your crop problem above, or click one of the quick topics. The AI will generate an optimized search query and find the most relevant agricultural videos for you.
+                Type any farming topic above and click <strong>Find Videos</strong> or <strong>Open YouTube</strong> to immediately access agricultural videos, tutorials, and field demos in English, Hindi, or Marathi.
               </p>
               <div class="avd-welcome__examples" aria-label="Example search queries">
-                <button class="avd-example-chip" data-query="cotton bollworm prevention management">Cotton Bollworm</button>
-                <button class="avd-example-chip" data-query="tomato early blight disease control">Tomato Blight</button>
-                <button class="avd-example-chip" data-query="सोयाबीन पिवळी पाने उपाय">सोयाबीन पिवळी पाने</button>
-                <button class="avd-example-chip" data-query="wheat rust disease prevention India">Wheat Rust</button>
-                <button class="avd-example-chip" data-query="drip irrigation installation guide">Drip Irrigation</button>
-                <button class="avd-example-chip" data-query="organic farming pest control neem">Organic Pest Control</button>
+                <button type="button" class="avd-example-chip" data-query="cotton cultivation complete guide india">Cotton Cultivation</button>
+                <button type="button" class="avd-example-chip" data-query="tomato early blight disease control">Tomato Blight</button>
+                <button type="button" class="avd-example-chip" data-query="सोयाबीन पिवळी पाने उपाय">सोयाबीन पिवळी पाने</button>
+                <button type="button" class="avd-example-chip" data-query="wheat high yield farming guide india">Wheat High Yield</button>
+                <button type="button" class="avd-example-chip" data-query="drip irrigation installation guide">Drip Irrigation</button>
+                <button type="button" class="avd-example-chip" data-query="dairy farming profit guide india">Dairy Farming</button>
               </div>
             </div>
           </div>

@@ -233,7 +233,6 @@
       white-space: nowrap;
     }
     .feat-badge--disease    { background: #fff7ed; color: #c2410c; }
-    .feat-badge--pest       { background: #fef3c7; color: #b45309; }
     .feat-badge--fertilizer { background: #ecfdf5; color: #047857; }
     .feat-badge--irrigation { background: #eff6ff; color: #1d4ed8; }
     .feat-badge--soil       { background: #fdf4ff; color: #7e22ce; }
@@ -409,10 +408,6 @@
       <i class="fas fa-microscope sidebar__nav-icon" aria-hidden="true"></i>
       <span class="sidebar__nav-text">Crop Disease Detection</span>
     </a>
-    <a href="pest-detection.html" class="sidebar__nav-item" aria-label="Pest Radar">
-      <i class="fas fa-bug sidebar__nav-icon" aria-hidden="true"></i>
-      <span class="sidebar__nav-text">Pest Radar</span>
-    </a>
     <a href="fertilizer.html" class="sidebar__nav-item" aria-label="Fertilizer Recommendation">
       <i class="fas fa-vial sidebar__nav-icon" aria-hidden="true"></i>
       <span class="sidebar__nav-text">Fertilizer Recommendation</span>
@@ -438,6 +433,10 @@
     <a href="voice-assistant.html" class="sidebar__nav-item" aria-label="Voice Assistant">
       <i class="fas fa-microphone sidebar__nav-icon" aria-hidden="true"></i>
       <span class="sidebar__nav-text">Voice Assistant</span>
+    </a>
+    <a href="agri-video-guide.html" class="sidebar__nav-item" aria-label="Agri Video Guide">
+      <i class="fab fa-youtube sidebar__nav-icon" aria-hidden="true"></i>
+      <span class="sidebar__nav-text">Agri Video Guide</span>
     </a>
 
     <span class="sidebar__nav-label">Information</span>
@@ -564,11 +563,6 @@
         <div class="hist-stat-card__label">Disease Scans</div>
       </div>
       <div class="hist-stat-card">
-        <div class="hist-stat-card__icon">🐛</div>
-        <div class="hist-stat-card__num" id="stat-pest">0</div>
-        <div class="hist-stat-card__label">Pest Detections</div>
-      </div>
-      <div class="hist-stat-card">
         <div class="hist-stat-card__icon">🧪</div>
         <div class="hist-stat-card__num" id="stat-fertilizer">0</div>
         <div class="hist-stat-card__label">Fertilizer Recs</div>
@@ -601,9 +595,6 @@
       </button>
       <button class="hist-filter-btn" data-filter="disease" aria-pressed="false">
         <i class="fas fa-microscope" aria-hidden="true"></i> Disease
-      </button>
-      <button class="hist-filter-btn" data-filter="pest" aria-pressed="false">
-        <i class="fas fa-bug" aria-hidden="true"></i> Pest
       </button>
       <button class="hist-filter-btn" data-filter="fertilizer" aria-pressed="false">
         <i class="fas fa-vial" aria-hidden="true"></i> Fertilizer
